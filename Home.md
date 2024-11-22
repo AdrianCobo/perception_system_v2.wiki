@@ -3,4 +3,6 @@ Hoy me he reunido con mis profesores para definir el plan de trabajo del TFM. Ta
 
 ## 22/11/2024
 
-Hoy nos hemos reunido para ver como podemos integrar el TFM en futuros planes de investigacion con el grupo de Robotics labs de la urjc. Tambien he conseguido lanzar 2 cámaras a la vez.
+Hoy nos hemos reunido para ver como podemos integrar el TFM en futuros planes de investigacion con el grupo de Robotics labs de la urjc. Tambien he conseguido lanzar 2 cámaras a la vez. 
+
+Al intentar poner una tercera camara, como la nuc solo tiene 4 usbs y estaba usando 2 para 2 camaras y los otros dos para el teclado y raton se me ha ocurrido usar un hub para la tercera y el raton pero me daba error al lanzar las 3 camaras diciendo que ya habia una camara en uso. Como me ha parecido raro, he probado a conectar 3 camaras directametne sin el hub y usar solo el teclado y si ha funcionado. Esto nos podria indicar que no se puede usar un hub usb para conectar camaras o al menos no el que he empleado. Por esto tengo que usar ssh para conectarme desde otro ordenador a la nuc y tener los usbs libres para las camaras.
