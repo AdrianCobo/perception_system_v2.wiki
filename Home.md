@@ -15,3 +15,4 @@ Hoy he empezado con el urdf del sistema de percepción, he puesto los cambios de
 resultado URDF V1:  
 ![urdf_v1](https://github.com/user-attachments/assets/87a5365c-a78a-4d63-89a9-b22063380a78)
 
+El proximo dia tengo que tratar de lanzar los pointcloud con cada camara y en el correcto frame (el del urdf)
