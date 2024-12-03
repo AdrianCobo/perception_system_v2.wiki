@@ -12,3 +12,6 @@ Al intentar poner una tercera camara, como la nuc solo tiene 4 usbs y estaba usa
 Hoy he empezado con el urdf del sistema de percepción, he puesto los cambios del paquete de la oak en otra rama para el caso de multicamara y tambien he probado a lanzar las 4 camaras a la vez pudiendo visualizar el resultado de todas las camaras en rviz2:  
 ![4camaras](https://github.com/user-attachments/assets/89483f5f-ba82-4468-8031-70c111f41668)
 
+resultado URDF V1:  
+![urdf_v1](https://github.com/user-attachments/assets/87a5365c-a78a-4d63-89a9-b22063380a78)
+
