@@ -1,0 +1,1 @@
+launch multiple cameras: ros2 launch oak_d_lite_camera_ros2 multicam.launch.py
