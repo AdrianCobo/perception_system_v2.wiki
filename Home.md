@@ -16,3 +16,6 @@ resultado URDF V1:
 ![urdf_v1](https://github.com/user-attachments/assets/87a5365c-a78a-4d63-89a9-b22063380a78)
 
 El proximo dia tengo que tratar de lanzar los pointcloud con cada camara y en el correcto frame (el del urdf)
+
+## 22//11/2024
+Hoy he corregido los frames del xacro (conectar al urdf con el padre del frame de la camara, no con el frame del pcl final) y he probado a lanzar el pcl con 4 camaras a la vez. Tiene un coste computacional muy alto por lo que no se llegan a ver ni en rviz2 los 4 pcl a la vez, solo se ven 3 y no funciona bien rviz2. Hay que pensar otra forma de crear el pcl. Tambien he actualizado el paquete de oak-d-camera para que sea mas eficiente lanzar el pcl (al eliminar el nodo metrics en cada camara ya que este genera la imagen de profundidad que ya tengo y me lo puedo saltar).
