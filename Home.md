@@ -7,7 +7,7 @@ Hoy nos hemos reunido para ver como podemos integrar el TFM en futuros planes de
 
 Al intentar poner una tercera camara, como la nuc solo tiene 4 usbs y estaba usando 2 para 2 camaras y los otros dos para el teclado y raton se me ha ocurrido usar un hub para la tercera y el raton pero me daba error al lanzar las 3 camaras diciendo que ya habia una camara en uso. Como me ha parecido raro, he probado a conectar 3 camaras directametne sin el hub y usar solo el teclado y si ha funcionado. Esto nos podria indicar que no se puede usar un hub usb para conectar camaras o al menos no el que he empleado. Por esto tengo que usar ssh para conectarme desde otro ordenador a la nuc y tener los usbs libres para las camaras.
 
-## 22/11/2024
+## 03/12/2024
 
 Hoy he empezado con el urdf del sistema de percepción, he puesto los cambios del paquete de la oak en otra rama para el caso de multicamara y tambien he probado a lanzar las 4 camaras a la vez pudiendo visualizar el resultado de todas las camaras en rviz2:  
 ![4camaras](https://github.com/user-attachments/assets/89483f5f-ba82-4468-8031-70c111f41668)
@@ -17,7 +17,7 @@ resultado URDF V1:
 
 El proximo dia tengo que tratar de lanzar los pointcloud con cada camara y en el correcto frame (el del urdf)
 
-## 9/11/2024
+## 09/11/2024
 Hoy he corregido los frames del xacro (conectar al urdf con el padre del frame de la camara, no con el frame del pcl final) y he probado a lanzar el pcl con 4 camaras a la vez. Tiene un coste computacional muy alto por lo que no se llegan a ver ni en rviz2 los 4 pcl a la vez, solo se ven 3 y no funciona bien rviz2. Hay que pensar otra forma de crear el pcl. Tambien he actualizado el paquete de oak-d-camera para que sea mas eficiente lanzar el pcl (al eliminar el nodo metrics en cada camara ya que este genera la imagen de profundidad que ya tengo y me lo puedo saltar).
 
 ![Screenshot from 2024-12-09 15-12-58](https://github.com/user-attachments/assets/3d6c76df-0f95-4831-a2cd-db6317289cdc)
