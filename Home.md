@@ -25,3 +25,7 @@ Hoy he corregido los frames del xacro (conectar al urdf con el padre del frame d
 ## 12/12/2024
 
 Hoy he probado a usar un hub mejor para conectar las camaras y funciona, era el hub anterior el problema. Tambien he probado a usar un cable etheret CAT-6 Y CAT-7 para ver si era este el causante del problema de visualizacion de los pointclouds de las 4 camaras (no era capaz de ver las 4 a la vez de forma fluida) y no. Hemos decidido crear nuestro propio nodo que cree el pointcloud basado en las imagenes de profundidad de las 4 imagenes obtenidas de las camaras. Esto ha sido lo que mas tiempo me ha llevado hoy y va a ser mi trabajo para los próximos días.
+
+## 29/01/2024 
+
+Hoy he estado trabajando en el sincronizador de imagenes de profundidad. Falta aun terminarlo.
