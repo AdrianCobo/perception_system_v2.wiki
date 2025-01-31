@@ -29,3 +29,7 @@ Hoy he probado a usar un hub mejor para conectar las camaras y funciona, era el 
 ## 29/01/2024 
 
 Hoy he estado trabajando en el sincronizador de imagenes de profundidad. Falta aun terminarlo.
+
+## 31/01/24
+
+Hoy he terminado el sincronizador de imagenes de profundidad y un nodo para pasar de imagenes de profundidad a pointclouds pero tengo un problema con este último. Basicamente parece que la imagen tiene una resolucion demasiado grande como para poder publicar la nube de puntos de forma fluida ya que va a trompicones. He probado a usar walltimers para publicar a 20fps la nube de puntos y no cada vez que recibo la imagen de profundidad pero no ha valido. Es por esto que el proximo día probaré a reducir la resolución de la imagen para ver si asi obtenemos mayor fluidez.
