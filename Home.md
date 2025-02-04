@@ -34,8 +34,12 @@ Hoy he estado trabajando en el sincronizador de imagenes de profundidad. Falta a
 
 Hoy he terminado el sincronizador de imagenes de profundidad y un nodo para pasar de imagenes de profundidad a pointclouds pero tengo un problema con este último. Basicamente parece que la imagen tiene una resolucion demasiado grande como para poder publicar la nube de puntos de forma fluida ya que va a trompicones. He probado a usar walltimers para publicar a 20fps la nube de puntos y no cada vez que recibo la imagen de profundidad pero no ha valido. Es por esto que el proximo día probaré a reducir la resolución de la imagen para ver si asi obtenemos mayor fluidez.
 
-## 03/02/24
+## 03/02/25
 
 Hoy he estado centrandome en optimizar el nodo que pasa de imagenes de profundiad a pointcloud. Las optimizaciones realizadas han sido paralelizar las iteraciones del bucle for utilizando la libreria openmp, reservar memoria del poinitcloud sabiendo que voy a tener un punto por cada pixel y usando punteros en lugar de la funcion de opencv .at para examinar el valor de cada pixel. El resultado a sido una mejora de 3 o 4 pfs a mas de 10. También he cambiado los nodos que pasaban la informacion de la camara rostopics, este publicada demasiada información que hacia que los fps de la imagen de profundidad no pasaran los 10 fps ya que tambien publicaba la imagen de color y realizaba muchas tareas que no iba a utilizar para mi objetivo por lo que simplemente me he quedado con la parte del codigo que me va a permitir obtener la imagen de profundidad por lo que he pasado de 10 fps en el topic original de la imagen de profundidad de la camara a 30 fps. Finalmente he corregido el sincronizador ya que no estaba subscribiendose a los topics correstos.
 
 La tarea para el proximo día sera publicar la info de las distintas imagenes de profundiadad en un unico pcl y tambien comprobar si así rviz es capaz de mostar el poinclout total correctamente ya que varios pointclouds simultaneamente (1 por camara) va con lag.
+
+## 04/02/25
+
+Hoy he intentado crear un nodo con el codigo del sincronicer para que una vez tengo las imagenes de profundidad publicar un unico pcl pero no me está terminando de funcionar. Tengo que revisar si es por el frame en el que estoy publicando, si es por las rotaciones que estoy haciendo o por que es.
