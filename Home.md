@@ -43,3 +43,6 @@ La tarea para el proximo día sera publicar la info de las distintas imagenes de
 ## 04/02/25
 
 Hoy he intentado crear un nodo con el codigo del sincronicer para que una vez tengo las imagenes de profundidad publicar un unico pcl pero no me está terminando de funcionar. Tengo que revisar si es por el frame en el que estoy publicando, si es por las rotaciones que estoy haciendo o por que es.
+
+## 07/02/25
+Hoy he conseguido tener los pointclouds en un unico frame de forma correcta y que la camara me publique imagenes de profundidad a 80fps. Tambien he intentado optimizar el pcl sincronizado pero con 3 imagenes me va a menos de 5fps. He intendado paralelizar, proyectar las 3 imagenes de profunidad usando un unico for doble, etc pero nada parece funcionar.
