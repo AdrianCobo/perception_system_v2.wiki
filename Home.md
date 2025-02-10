@@ -7,8 +7,6 @@ Hoy nos hemos reunido para ver como podemos integrar el TFM en futuros planes de
 
 Al intentar poner una tercera camara, como la nuc solo tiene 4 usbs y estaba usando 2 para 2 camaras y los otros dos para el teclado y raton se me ha ocurrido usar un hub para la tercera y el raton pero me daba error al lanzar las 3 camaras diciendo que ya habia una camara en uso. Como me ha parecido raro, he probado a conectar 3 camaras directametne sin el hub y usar solo el teclado y si ha funcionado. Esto nos podria indicar que no se puede usar un hub usb para conectar camaras o al menos no el que he empleado. Por esto tengo que usar ssh para conectarme desde otro ordenador a la nuc y tener los usbs libres para las camaras.
 
-También he hecho unos primeros prototipos del soporte de la cámara con distintos angulos entre las cámaras (145 y 160) para ver si las nubes de puntos consiguen solaparse y poder calibrar nuestro sistema. Esta será la tarea para mañana.
-
 ## 03/12/2024
 
 Hoy he empezado con el urdf del sistema de percepción, he puesto los cambios del paquete de la oak en otra rama para el caso de multicamara y tambien he probado a lanzar las 4 camaras a la vez pudiendo visualizar el resultado de todas las camaras en rviz2:  
@@ -52,3 +50,5 @@ Hoy he conseguido tener los pointclouds en un unico frame de forma correcta y qu
 ## 10/02/25
 
 Hoy hemos probado a reducir la resolucion de los pointcloud para ver si obteniamos una pcl sincronizada a una mayor frecuencia (partiamos de menos de 4 hz). Hemos pasado de realizar la proyección 2D a 3D con las imagenes de profundidad por cada fila y columna a cada 4 filas y columnas y el resultado final a sido una pcl sincronizada con las 3 camaras de 55hz, es decir un x50 de mejora. Tras estos buenos resultados hemos comprobado la viabilidad del proyecto y hemos decidido pasar a la fase de diseño 3D de nuestro sistema. Queremos comparar nuestro sistema con el anterior que usaba un lidar por lo que hemos decidido modificar el acople del sensor para que ahora tenga nuestro sistema de cámaras y poder realizar una comparación directa.
+
+También he hecho unos primeros prototipos del soporte de la cámara con distintos angulos entre las cámaras (145 y 160) para ver si las nubes de puntos consiguen solaparse y poder calibrar nuestro sistema. Esta será la tarea para mañana.
