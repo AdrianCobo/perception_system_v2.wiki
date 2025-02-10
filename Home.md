@@ -7,6 +7,8 @@ Hoy nos hemos reunido para ver como podemos integrar el TFM en futuros planes de
 
 Al intentar poner una tercera camara, como la nuc solo tiene 4 usbs y estaba usando 2 para 2 camaras y los otros dos para el teclado y raton se me ha ocurrido usar un hub para la tercera y el raton pero me daba error al lanzar las 3 camaras diciendo que ya habia una camara en uso. Como me ha parecido raro, he probado a conectar 3 camaras directametne sin el hub y usar solo el teclado y si ha funcionado. Esto nos podria indicar que no se puede usar un hub usb para conectar camaras o al menos no el que he empleado. Por esto tengo que usar ssh para conectarme desde otro ordenador a la nuc y tener los usbs libres para las camaras.
 
+También he hecho unos primeros prototipos del soporte de la cámara con distintos angulos entre las cámaras (145 y 160) para ver si las nubes de puntos consiguen solaparse y poder calibrar nuestro sistema. Esta será la tarea para mañana.
+
 ## 03/12/2024
 
 Hoy he empezado con el urdf del sistema de percepción, he puesto los cambios del paquete de la oak en otra rama para el caso de multicamara y tambien he probado a lanzar las 4 camaras a la vez pudiendo visualizar el resultado de todas las camaras en rviz2:  
