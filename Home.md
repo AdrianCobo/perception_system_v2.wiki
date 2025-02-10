@@ -46,3 +46,7 @@ Hoy he intentado crear un nodo con el codigo del sincronicer para que una vez te
 
 ## 07/02/25
 Hoy he conseguido tener los pointclouds en un unico frame de forma correcta y que la camara me publique imagenes de profundidad a 80fps. Tambien he intentado optimizar el pcl sincronizado pero con 3 imagenes me va a menos de 5fps. He intendado paralelizar, proyectar las 3 imagenes de profunidad usando un unico for doble, etc pero nada parece funcionar.
+
+## 10/02/25
+
+Hoy hemos probado a reducir la resolucion de los pointcloud para ver si obteniamos una pcl sincronizada a una mayor frecuencia (partiamos de menos de 4 hz). Hemos pasado de realizar la proyección 2D a 3D con las imagenes de profundidad por cada fila y columna a cada 4 filas y columnas y el resultado final a sido una pcl sincronizada con las 3 camaras de 55hz, es decir un x50 de mejora. Tras estos buenos resultados hemos comprobado la viabilidad del proyecto y hemos decidido pasar a la fase de diseño 3D de nuestro sistema. Queremos comparar nuestro sistema con el anterior que usaba un lidar por lo que hemos decidido modificar el acople del sensor para que ahora tenga nuestro sistema de cámaras y poder realizar una comparación directa.
