@@ -60,3 +60,4 @@ Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos pr
 ![Screenshot from 2025-02-11 14-57-58](https://github.com/user-attachments/assets/1eb3f2e1-1fdc-42a8-92ee-875016247257)
 ![Screenshot from 2025-02-11 14-57-49](https://github.com/user-attachments/assets/d2154dd6-0ed8-46ba-8fd9-2195ab528985)
 (añadir imagen webp adios del  la configuracion del sistema)
+y del modelo 3d del prototipo usando freecad.
