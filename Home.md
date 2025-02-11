@@ -55,7 +55,7 @@ También he hecho unos primeros prototipos del soporte de la cámara con distint
 
 ## 11/02/25
 
-Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos primeros test con la configuracion actual de las cámaras. El proximo día tocará terminar de corregir los pointclouds. Creo que tiene que ver con que la rototraslacion primeto tiene en cuneta la rotacion y luego la traslación y por eso lo estoy haciendo mal. 
+Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos primeros test con la configuracion actual de las cámaras. El proximo día tocará terminar de corregir los pointclouds. Creo que tiene que ver con que la rototraslacion primeto tiene en cuneta la rotacion y luego la traslación y por eso lo estoy haciendo mal. Tambien ahora los launchers buscan las camaras especificas para cada nodo, algo importante ya que cada camara de nuestro sistema tiene una posicion especifica.
 
 ![Screenshot from 2025-02-11 14-57-58](https://github.com/user-attachments/assets/1eb3f2e1-1fdc-42a8-92ee-875016247257)
 ![Screenshot from 2025-02-11 14-57-49](https://github.com/user-attachments/assets/d2154dd6-0ed8-46ba-8fd9-2195ab528985)
