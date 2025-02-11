@@ -52,3 +52,11 @@ Hoy he conseguido tener los pointclouds en un unico frame de forma correcta y qu
 Hoy hemos probado a reducir la resolucion de los pointcloud para ver si obteniamos una pcl sincronizada a una mayor frecuencia (partiamos de menos de 4 hz). Hemos pasado de realizar la proyección 2D a 3D con las imagenes de profundidad por cada fila y columna a cada 4 filas y columnas y el resultado final a sido una pcl sincronizada con las 3 camaras de 55hz, es decir un x50 de mejora. Tras estos buenos resultados hemos comprobado la viabilidad del proyecto y hemos decidido pasar a la fase de diseño 3D de nuestro sistema. Queremos comparar nuestro sistema con el anterior que usaba un lidar por lo que hemos decidido modificar el acople del sensor para que ahora tenga nuestro sistema de cámaras y poder realizar una comparación directa.
 
 También he hecho unos primeros prototipos del soporte de la cámara con distintos angulos entre las cámaras (145 y 160) para ver si las nubes de puntos consiguen solaparse y poder calibrar nuestro sistema. Esta será la tarea para mañana.
+
+## 11/02/25
+
+Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos primeros test con la configuracion actual de las cámaras. El proximo día tocará terminar de corregir los pointclouds. Creo que tiene que ver con que la rototraslacion primeto tiene en cuneta la rotacion y luego la traslación y por eso lo estoy haciendo mal. 
+
+![Screenshot from 2025-02-11 14-57-58](https://github.com/user-attachments/assets/1eb3f2e1-1fdc-42a8-92ee-875016247257)
+![Screenshot from 2025-02-11 14-57-49](https://github.com/user-attachments/assets/d2154dd6-0ed8-46ba-8fd9-2195ab528985)
+(añadir imagen webp adios del  la configuracion del sistema)
