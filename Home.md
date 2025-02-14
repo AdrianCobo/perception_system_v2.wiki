@@ -61,3 +61,9 @@ Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos pr
 ![Screenshot from 2025-02-11 14-57-49](https://github.com/user-attachments/assets/d2154dd6-0ed8-46ba-8fd9-2195ab528985)
 (añadir imagen webp adios del  la configuracion del sistema)
 y del modelo 3d del prototipo usando freecad.
+
+## 14/02/25
+[tapando_camaras_mano.webm](https://github.com/user-attachments/assets/cb4d1d2b-1c9f-4ac8-806d-48cdeadc1641)
+Como hay segun parece bastante solapamiento, voy a probar con el de 145 grados en lugar de 160
+
+Hoy he corregido la rototraslación de las camaras para que el pcl resultante fuera correcto y funciona:
