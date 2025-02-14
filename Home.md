@@ -63,7 +63,11 @@ Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos pr
 y del modelo 3d del prototipo usando freecad.
 
 ## 14/02/25
-[tapando_camaras_mano.webm](https://github.com/user-attachments/assets/cb4d1d2b-1c9f-4ac8-806d-48cdeadc1641)
-Como hay segun parece bastante solapamiento, voy a probar con el de 145 grados en lugar de 160
 
-Hoy he corregido la rototraslación de las camaras para que el pcl resultante fuera correcto y funciona:
+Hoy he corregido la rototraslación de las camaras para que el pcl resultante fuera correcto y funciona:  
+[tapando_camaras_mano.webm](https://github.com/user-attachments/assets/cb4d1d2b-1c9f-4ac8-806d-48cdeadc1641)  
+Como hay segun parece bastante solapamiento, voy a probar con el de 145 grados en lugar de 160  
+
+He probado con 145 grad (un hexágono en lugar de un octógono) y también hay solapamiento. Por ende es mejor usar esta estructura en lugar de la de la anterior ya que para cubrir los 360 grados si quisieramos, necesitariamos  cámaras en lugar de 8. 
+
+El siguiente paso será hacer una estructura para acoplar las 6 camaras y sustituir al lidar en la estructura del sistema de percepcion inicial. y Tambien ver que pasa con el urdf de las camaras que cuando llamo al multicam, me sale una realsense por la cara y deja de aparecerme la estructura de mi sistema.
