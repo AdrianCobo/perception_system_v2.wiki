@@ -83,4 +83,4 @@ y he visto que había solapamiento:
 por lo que he decido probar a hacer un primer mapa con el con lidarslam_ros2. Con esta primera prueba he detectado que igual la variabilidad con la que se publica el pcl syn afecta a la construccion de mapas ya que este paquete tiene un parametro para indicar la frecuecnia de publicacion del scan (topic de la pcl para construir el mapa) y con una muy alta me ha salido un mal mapa pero reduciendolo me ha salido un mapa bastante mejor:
 ![Screenshot_from_2025-02-17_15-23-01](https://github.com/user-attachments/assets/c9bf900d-963c-43a7-b2a4-8b49842a924f)
 
-Esta será la tarea del próximo día. Además también he probado con MOLA pero no me funcionaba tampoco.
+Esta será la tarea del próximo día. Además también he probado con MOLA pero no me funcionaba tampoco. me daba un error relacionado con ODOM
