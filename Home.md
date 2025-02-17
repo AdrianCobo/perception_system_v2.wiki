@@ -68,6 +68,19 @@ Hoy he corregido la rototraslación de las camaras para que el pcl resultante fu
 [tapando_camaras_mano.webm](https://github.com/user-attachments/assets/cb4d1d2b-1c9f-4ac8-806d-48cdeadc1641)  
 Como hay segun parece bastante solapamiento, voy a probar con el de 145 grados en lugar de 160  
 
-He probado con 145 grad (un hexágono en lugar de un octógono) y también hay solapamiento. Por ende es mejor usar esta estructura en lugar de la de la anterior ya que para cubrir los 360 grados si quisieramos, necesitariamos  cámaras en lugar de 8. 
+He probado con 145 grad (un octógono en lugar de un decágono) y también hay solapamiento. Por ende es mejor usar esta estructura en lugar de la de la anterior ya que para cubrir los 360 grados si quisieramos, necesitariamos 8 cámaras en lugar de 10. 
 
-El siguiente paso será hacer una estructura para acoplar las 6 camaras y sustituir al lidar en la estructura del sistema de percepcion inicial. y Tambien ver que pasa con el urdf de las camaras que cuando llamo al multicam, me sale una realsense por la cara y deja de aparecerme la estructura de mi sistema.
+El siguiente paso será hacer una estructura para acoplar las 8 camaras y sustituir al lidar en la estructura del sistema de percepcion inicial. y Tambien ver que pasa con el urdf de las camaras que cuando llamo al multicam, me sale una realsense por la cara y deja de aparecerme la estructura de mi sistema.
+
+## 17/02/24
+Hoy he probado una estructura hexagonal en lugar de octogonal como el día anterior para ver si había solapamiento y usar 6 camaras en lugar de 8. Esta estructura ha sustituido a la del lidar del sistema anterior teniendo el siguiente resultado:
+![IMG_4177](https://github.com/user-attachments/assets/a8879ac3-e208-4fe7-a589-86c20d1c3e97)
+![IMG_4178](https://github.com/user-attachments/assets/7bfe2a8c-254a-4d73-9766-9c548469a637)
+
+y he visto que había solapamiento: 
+[base_hexag.webm](https://github.com/user-attachments/assets/6d846c59-1725-49b3-9dd0-9d2ea55a5428)
+
+por lo que he decido probar a hacer un primer mapa con el con lidarslam_ros2. Con esta primera prueba he detectado que igual la variabilidad con la que se publica el pcl syn afecta a la construccion de mapas ya que este paquete tiene un parametro para indicar la frecuecnia de publicacion del scan (topic de la pcl para construir el mapa) y con una muy alta me ha salido un mal mapa pero reduciendolo me ha salido un mapa bastante mejor:
+![Screenshot_from_2025-02-17_15-23-01](https://github.com/user-attachments/assets/c9bf900d-963c-43a7-b2a4-8b49842a924f)
+
+Esta será la tarea del próximo día. Además también he probado con MOLA pero no me funcionaba tampoco.
