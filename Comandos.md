@@ -13,6 +13,7 @@ ros2 run robot_state_publisher robot_state_publisher --ros-args -p robot_descrip
 ros2 run joint_state_publisher_gui joint_state_publisher_gui # nodo que actualiza las transformadas del sistema
 ros2 launch oak_d_camera multicam.launch.py # lanza varias camaras a la vez
 ros2 launch computer_vision pcl_sync.launch.py # pcl sync
+ros2 launch perception_system_v2 lidarslam.launch.py # lidarslam_ros2
 ```
 
 ## Instalar lidarslam_ros2:
