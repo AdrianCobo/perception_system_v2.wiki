@@ -14,3 +14,10 @@ ros2 run joint_state_publisher_gui joint_state_publisher_gui # nodo que actualiz
 ros2 launch oak_d_camera multicam.launch.py # lanza varias camaras a la vez
 ros2 launch computer_vision pcl_sync.launch.py # pcl sync
 ```
+
+## Instalar lidarslam_ros2:
+Si estás en ubuntu 24
+```shell
+sudo apt install libg2o-dev
+```
+y sigue la [documentación oficial](https://github.com/rsasaki0109/lidarslam_ros2)
