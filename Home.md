@@ -77,7 +77,7 @@ Hoy he probado una estructura hexagonal en lugar de octogonal como el día anter
 ![IMG_4177](https://github.com/user-attachments/assets/a8879ac3-e208-4fe7-a589-86c20d1c3e97)
 ![IMG_4178](https://github.com/user-attachments/assets/7bfe2a8c-254a-4d73-9766-9c548469a637)
 
-y he visto que había solapamiento: 
+y he visto que había solapamiento (voy tapando camaras de forma secuencial (derecha, central, izquierda para ver si solapan): 
 [base_hexag.webm](https://github.com/user-attachments/assets/6d846c59-1725-49b3-9dd0-9d2ea55a5428)
 
 por lo que he decido probar a hacer un primer mapa con el con lidarslam_ros2. Con esta primera prueba he detectado que igual la variabilidad con la que se publica el pcl syn afecta a la construccion de mapas ya que este paquete tiene un parametro para indicar la frecuecnia de publicacion del scan (topic de la pcl para construir el mapa) y con una muy alta me ha salido un mal mapa pero reduciendolo me ha salido un mapa bastante mejor:
