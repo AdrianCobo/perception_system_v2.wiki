@@ -84,3 +84,7 @@ por lo que he decido probar a hacer un primer mapa con el con lidarslam_ros2. Co
 ![Screenshot_from_2025-02-17_15-23-01](https://github.com/user-attachments/assets/c9bf900d-963c-43a7-b2a4-8b49842a924f)
 
 Esta será la tarea del próximo día. Además también he probado con MOLA pero no me funcionaba tampoco. me daba un error relacionado con ODOM
+
+## 19/02/24
+
+Hoy he probado a usar wall_timers para ver si lidarslam_ros2 nos daba mejores resultados al publicar a una frecuencia constante pero no. Vamos a optar por calibrar las cámaras con ICP primero y después probar a maperar. Esto va a ser la tarea del próximo día.
