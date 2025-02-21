@@ -88,3 +88,13 @@ Esta será la tarea del próximo día. Además también he probado con MOLA pero
 ## 19/02/24
 
 Hoy he probado a usar wall_timers para ver si lidarslam_ros2 nos daba mejores resultados al publicar a una frecuencia constante pero no. Vamos a optar por calibrar las cámaras con ICP primero y después probar a maperar. Esto va a ser la tarea del próximo día.
+
+## 21/02/24
+
+Hoy he bajado la resolución de la nube de puntos para ver si así el mapa obtenido mejoraba ya que intentar ver como se ha modivo el sistema basandose en la nube de puntos anteriores y actual puede hacer que con nubes de puntos muy grandes dificulte la localizacion y construcción de mapas. Esta hipotesis ha resultado ser cierta ya que hemos obtenido finalmente un mapa bastante bueno del Laboratorio de robotica teniendo en cuenta que aun no hemos calibrado nuestro sistema. Solo estamos teniendo en cuenta las posiciones relativas de las camaras usando TFs basados en el diseño 3D.
+
+Los siguientes pasos son:
+- Crear una estructura que contenga tango a las cámaras como al lidar.
+- Calibrar el sistema de cámaras entre si.
+- Calibrar el sistema de cámaras con el lidar.
+- Obtener resultados probando en distintos entornos.
