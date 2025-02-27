@@ -105,3 +105,6 @@ Hoy he terminado los nuevos diseños 3D del sistema:
 ![Screenshot from 2025-02-27 14-18-56](https://github.com/user-attachments/assets/7539e05a-5e6c-4674-b8a0-f0f206de5b25)
 ![Screenshot from 2025-02-27 14-18-49](https://github.com/user-attachments/assets/c444168e-d124-4b16-a73c-d65a86d219c0)
 ![Screenshot from 2025-02-27 14-18-40](https://github.com/user-attachments/assets/f3728a95-40ec-4402-8235-f6fa26503233)
+
+## 27-07-26
+Hoy he terminado de imprimir las nuevas puezas del sistema y de comprobar que todo se ajustara corrrectamente. Hay un fallo de diseño, faltando un taladro adicional para que pase el cable del lidar sin ocluir ninguna camara hasta conectar con la nuc. Esto tengo que corregirlo en el modelo 3D y realizare este taladro de forma manual. Para los proximos días tendre que actualizar los xacro, usar 5 cámaras, calibrar el sistema completo y realizar los rosbags de los distintos escenarios.
