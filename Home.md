@@ -98,3 +98,10 @@ Los siguientes pasos son:
 - Calibrar el sistema de cámaras entre si.
 - Calibrar el sistema de cámaras con el lidar.
 - Obtener resultados probando en distintos entornos.
+
+## 24-02-25
+
+Hoy he terminado los nuevos diseños 3D del sistema:
+![Screenshot from 2025-02-27 14-18-56](https://github.com/user-attachments/assets/7539e05a-5e6c-4674-b8a0-f0f206de5b25)
+![Screenshot from 2025-02-27 14-18-49](https://github.com/user-attachments/assets/c444168e-d124-4b16-a73c-d65a86d219c0)
+![Screenshot from 2025-02-27 14-18-40](https://github.com/user-attachments/assets/f3728a95-40ec-4402-8235-f6fa26503233)
