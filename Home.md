@@ -108,3 +108,7 @@ Hoy he terminado los nuevos diseños 3D del sistema:
 
 ## 27-07-26
 Hoy he terminado de imprimir las nuevas puezas del sistema y de comprobar que todo se ajustara corrrectamente. Hay un fallo de diseño, faltando un taladro adicional para que pase el cable del lidar sin ocluir ninguna camara hasta conectar con la nuc. Esto tengo que corregirlo en el modelo 3D y realizare este taladro de forma manual. Para los proximos días tendre que actualizar los xacro, usar 5 cámaras, calibrar el sistema completo y realizar los rosbags de los distintos escenarios.
+
+## Hoy he actualizado los .xacros del nuevos sistema de percepcion.
+![Screenshot from 2025-03-03 16-12-34](https://github.com/user-attachments/assets/13aafd61-7ec6-4d9c-b9c2-36b1d8a29518)
+![Screenshot from 2025-03-03 16-11-40](https://github.com/user-attachments/assets/ef166777-5f98-4e35-bbac-11266e790939)
