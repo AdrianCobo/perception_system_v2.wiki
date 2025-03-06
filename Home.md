@@ -116,3 +116,7 @@ Hoy he actualizado los .xacros del nuevos sistema de percepcion.
 
 ## 04-03-25
 Hoy he añadido 2 cámaras mas al sistema lo que nos ha reducido de 50hz a 30hz la nube de puntos sincronizada pero nos ha dado mucho más angulo de visión.
+
+## 06-03-25
+Todo: anotar lo que has hecho esta semana.
+anotar que las rototraslacinoes de c1 a c4 y c5 te has fumado la rotacion de las tfs, has puesto una rotación en y que sabías la que era. y luego las correcciones con ICP
