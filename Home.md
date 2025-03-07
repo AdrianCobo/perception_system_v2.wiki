@@ -129,6 +129,6 @@ anotar que las rototraslacinoes de c1 a c4 y c5 te has fumado la rotacion de las
 
 ## 07-03-25
 Hoy he conectado todo el sistema correctamente para que funcione de manera a autonoma y poder realizar las pruebas. Durante estas hemos detectado que el poincloud de la cámara deja de grabarse a partir de los 27 segundos de manera sistemática. Algo que no tiene sentido ya que el lidar sigue grabandose. La taréa del próximo día será revisar esto.
-Sistema final resultante: 
+Sistema final resultante:  
 ![sistema_final2](https://github.com/user-attachments/assets/d19835b5-6103-4f62-9985-79e7f82ab9f7)
 ![sistemea_final](https://github.com/user-attachments/assets/6f8d0e96-9ca4-4cec-b08a-bba08045d99e)
