@@ -115,8 +115,20 @@ Hoy he actualizado los .xacros del nuevos sistema de percepcion.
 ![Screenshot from 2025-03-03 16-11-40](https://github.com/user-attachments/assets/ef166777-5f98-4e35-bbac-11266e790939)  
 
 ## 04-03-25
-Hoy he añadido 2 cámaras mas al sistema lo que nos ha reducido de 50hz a 30hz la nube de puntos sincronizada pero nos ha dado mucho más angulo de visión.
+Hoy he añadido 2 cámaras más al sistema lo que nos ha reducido de 50hz a 30hz la nube de puntos sincronizada pero nos ha dado mucho más angulo de visión. También corregí un bug donde si me dejaba de subscribir al topic  de los camara_info no se publicaba la pcl sincronizada por lo que ya no me desubscribo. ToDo: revisar el por que de esto.
+
+## 05-03-25
+Hoy he comenzado con el programa para calibrar las cámaras con ICP. Tambien he tenido reunion con mi tutor sobre posibles temas de investigación y papers relacionados con mi TFM.
 
 ## 06-03-25
-Todo: anotar lo que has hecho esta semana.
+Hoy he terminado las calibraciones con ICP tanto de las camaras entre si como de la nube de puntos
+ final con la del lidar. Ya estamos listos para comenzar con las pruebas.
+
+Todo:
 anotar que las rototraslacinoes de c1 a c4 y c5 te has fumado la rotacion de las tfs, has puesto una rotación en y que sabías la que era. y luego las correcciones con ICP
+
+## 07-03-25
+Hoy he conectado todo el sistema correctamente para que funcione de manera a autonoma y poder realizar las pruebas. Durante estas hemos detectado que el poincloud de la cámara deja de grabarse a partir de los 27 segundos de manera sistemática. Algo que no tiene sentido ya que el lidar sigue grabandose. La taréa del próximo día será revisar esto.
+Sistema final resultante: 
+![sistema_final2](https://github.com/user-attachments/assets/d19835b5-6103-4f62-9985-79e7f82ab9f7)
+![sistemea_final](https://github.com/user-attachments/assets/6f8d0e96-9ca4-4cec-b08a-bba08045d99e)
