@@ -145,4 +145,4 @@ Hoy he probado a construir un mapa de un entorno mas grande (planta uno del labo
 
 (añadir captura del segundo rosbag) primero solo robotica y luego total.
 
-Finalmente probe a hacer un mapa solo del laboratorio de robotica sin wall_timers y volvimos a obtener un resultado bastante bueno.
+Finalmente probe a hacer un mapa solo del laboratorio de robotica sin wall_timers y volvimos a obtener un resultado bastante bueno. (añadir caputra)
