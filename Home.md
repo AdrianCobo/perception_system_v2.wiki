@@ -132,3 +132,17 @@ Hoy he conectado todo el sistema correctamente para que funcione de manera a aut
 Sistema final resultante:  
 ![sistema_final2](https://github.com/user-attachments/assets/d19835b5-6103-4f62-9985-79e7f82ab9f7)
 ![sistemea_final](https://github.com/user-attachments/assets/6f8d0e96-9ca4-4cec-b08a-bba08045d99e)
+
+## 10-03-25
+
+Hoy solucióne el problema que tenía la grabar los rosbags donde no se guardaban los datos de las camaras correctamente. Testeando nos dimos cueneta de que dejaba de grabar cuando desconectaba el cable ethernet con el que me estaba conectando al ordenador a partir de ssh. Algo raro, pero se solucionó conectandome a la nuc por wifi. Tambien fue extraño que me saltaban errores de tcp al descoectar el hdmi. Pero bueno. Gracias a esto pude grabar un primer rosbag del laboratorio de robotica y construir los primeros mapas. El mapa de la izquierda es usando el sistema de cámaras estereo y el de la derecha es con el lidar.  
+![Screenshot from 2025-03-10 12-59-57](https://github.com/user-attachments/assets/544ad600-a2ba-4a44-9e57-cfaf3b3b8b48)
+
+Estos mapas se obtuvieron usando el paquete lidarslam_ros2. Para el de las camarás se tuvo que jugar bastante con los párametros de este paquete ya que no terminaba de salir bien. El parámetro que más afectaba era el de la frecuencia por lo que investigando nos dimos cuenta de que los rosbags no se estaban grabando con una frecuencia de publicacion constante por lo que decidimos intentar publicar con wall_timers la pcl a una frecuencia determinada, pero no obtuvimos los resultados esperados. El mapa anterior se hizo con los walltimers (nunca se llegaba a una frecuencia constante pese a tenerlos y solo se reducia la frecuencia de publicación).
+
+## 12-03-25
+Hoy he probado a construir un mapa de un entorno mas grande (planta uno del laboratorio de róbotica) sin usar los walltimers. Actualmente mi nube de puntos sincronizada publica a 50hz pero, cuando me ponía a construir mapas me di cuenta de que caia a 10hz, creemos que debido a la alta carga computacional, por lo que tuvimos que volver a ajustar los parametros de lidar slam. En este primer mapa,vemos como el mapa del laboratorio de robotica si lo mapea bien, y la zona central de la planta (redondel) pero cuando pasa por los pasillos se pierde. Esto es algo con lo que no constabamos pero que tiene mucho sentido ya que estamos estimando la profunidad con las camaras a partir de la disparidad del sistema estereo y los pasillos no presentan casi disparidad.
+
+(añadir captura del segundo rosbag) primero solo robotica y luego total.
+
+Finalmente probe a hacer un mapa solo del laboratorio de robotica sin wall_timers y volvimos a obtener un resultado bastante bueno.
