@@ -146,3 +146,16 @@ Hoy he probado a construir un mapa de un entorno mas grande (planta uno del labo
 (añadir captura del segundo rosbag) primero solo robotica y luego total.
 
 Finalmente probe a hacer un mapa solo del laboratorio de robotica sin wall_timers y volvimos a obtener un resultado bastante bueno. (añadir caputra)
+
+## 17-03-25
+
+Hoy he tratado de cambiar los parametros de la configuración estereo para obtener mejores mapas.
+Mapa antes de cambiar la configuración (lidar vs sistema de cámaras):
+![Screenshot from 2025-03-17 13-14-14](https://github.com/user-attachments/assets/716050f2-d28a-46e6-ac0e-d73eeefc2e43)
+
+Mapa después de ajustar la configuración:
+![50](https://github.com/user-attachments/assets/e6aa0644-9daa-4837-9ed7-54a46f8c67c0)
+
+Vemos una mejora muy considreable. Pese a seguir probando configuraciones eso es lo mejor que he conseguido de momento. Lo último que quiero probar es el perfil high density que el fabricante recomienda para navegación:
+![Screenshot from 2025-03-17 16-13-51](https://github.com/user-attachments/assets/453934e9-6e28-4e5a-972d-d67051ae1469)
+Esta será la taréa para el proximo día.
