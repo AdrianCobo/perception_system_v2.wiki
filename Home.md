@@ -160,6 +160,8 @@ Vemos una mejora muy considreable. Pese a seguir probando configuraciones eso es
 ![Screenshot from 2025-03-17 16-13-51](https://github.com/user-attachments/assets/453934e9-6e28-4e5a-972d-d67051ae1469)
 Esta será la taréa para el proximo día.
 
-# 31-03-24
+## 31-03-24
 
 Hoy he probado a construir un mapa con la recomendación del fabricante de high_density y hemos conseguido la mejor construcción del mapa 3D hasta el momento. Con esto damos las pruebas por finalizadas ya que hemos probado la viabilidad del diseño para construir los mapas 3D con el sistema estereo.
+
+![Screenshot from 2025-03-31 12-39-51](https://github.com/user-attachments/assets/3df1c4c5-9c2e-48e5-b414-2031972fce95)
