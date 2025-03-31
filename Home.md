@@ -159,3 +159,7 @@ Mapa después de ajustar la configuración:
 Vemos una mejora muy considreable. Pese a seguir probando configuraciones eso es lo mejor que he conseguido de momento. Lo último que quiero probar es el perfil high density que el fabricante recomienda para navegación:
 ![Screenshot from 2025-03-17 16-13-51](https://github.com/user-attachments/assets/453934e9-6e28-4e5a-972d-d67051ae1469)
 Esta será la taréa para el proximo día.
+
+# 31-03-24
+
+Hoy he probado a construir un mapa con la recomendación del fabricante de high_density y hemos conseguido la mejor construcción del mapa 3D hasta el momento. Con esto damos las pruebas por finalizadas ya que hemos probado la viabilidad del diseño para construir los mapas 3D con el sistema estereo.
