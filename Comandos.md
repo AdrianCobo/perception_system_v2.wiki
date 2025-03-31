@@ -6,6 +6,7 @@ ros2 launch oak_d_camera multicam.launch.py
 ros2 launch perception_system_v2 spawn_systems.launch.py
 ros2 launch rslidar_sdk start.launch.py
 ros2 launch computer_vision pcl_sync.launch.py
+ros2 launch perception_system_v2 lidarslam_cam_and_lid.launch.py
 ros2 bag record /computer_vision/pcl_sync /rslidar_points
 ```
 
