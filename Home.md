@@ -170,12 +170,13 @@ Hoy he probado a construir un mapa con la recomendación del fabricante de high_
 
 Hoy he comenzado a analizar los resultados de los experimentos. Lo primero que he querido hacer ha sido intentar alinear los 2 mapas obtenidos con icp para realizar una comparativa visual. Tras varíos intentos con distintos párametros el mapa no convergía por lo que pense que podría tratarse del ruido o que hubiera muchos puntos para comparar, por lo que he eliminado outliers de los 2 (mapa del lidar y mapa de nuestro sistema) y aunque tampoco ha convergído hemos visto que ambos mapas son bastante buenos aunque si es vd que el de la cámara es algo mas ruidoso. Podemos observar como son los mapas sin procesar outliers en las 2 siguientes imágenes (img 1 = mapa_lidar; img2 = mapa_camara): 
 
-![Screenshot from 2025-04-04 18-20-49](https://github.com/user-attachments/assets/370d8334-1d5f-47a2-b509-5233dcda2a67)
-![Screenshot from 2025-04-04 18-20-39](https://github.com/user-attachments/assets/37fa5ada-7bf0-440f-9552-3049e9c8b174)
+![Screenshot from 2025-04-04 18-20-49](https://github.com/user-attachments/assets/370d8334-1d5f-47a2-b509-5233dcda2a67)  
+![Screenshot from 2025-04-04 18-20-39](https://github.com/user-attachments/assets/37fa5ada-7bf0-440f-9552-3049e9c8b174)  
+Es importante no considerar el techo como ruido, ya que el lidar lo sensa practicamente para construir el mapa por la distribución de los planos en los que mide el sensor mientras que la cámara si lo observa casi todo el tiempo.  
 
-Y en las 3 siguientes puede obervar el mapa del lidar, el mapa de la cámara y su superposición eliminando outliers respectivamente:
-![Screenshot from 2025-04-04 18-08-45](https://github.com/user-attachments/assets/037812a9-1c11-4e0e-a5fc-f7a1e67c5623)
-![Screenshot from 2025-04-04 18-08-16](https://github.com/user-attachments/assets/92b6db45-e98c-4c01-b906-6b99d4ff7291)
-![Screenshot from 2025-04-04 18-08-30](https://github.com/user-attachments/assets/1bd98470-ef8b-4bfa-aa74-a89ff07d2c35)
+Y en las 3 siguientes puede obervar el mapa del lidar, el mapa de la cámara y su superposición eliminando outliers respectivamente:  
+![Screenshot from 2025-04-04 18-08-45](https://github.com/user-attachments/assets/037812a9-1c11-4e0e-a5fc-f7a1e67c5623)  
+![Screenshot from 2025-04-04 18-08-16](https://github.com/user-attachments/assets/92b6db45-e98c-4c01-b906-6b99d4ff7291)  
+![Screenshot from 2025-04-04 18-08-30](https://github.com/user-attachments/assets/1bd98470-ef8b-4bfa-aa74-a89ff07d2c35)  
 
 
