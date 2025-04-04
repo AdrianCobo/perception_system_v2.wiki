@@ -19,6 +19,12 @@ rviz2
 ros2 bag play rosbag2_2025_03_07-12_01_20/
 ```
 
+## Comparar .pcds
+```shell
+ros2 run computer_vision plcSyncIcppclfrompcd
+rviz2
+```
+
 ## Instalar lidarslam_ros2:
 Si estás en ubuntu 24
 ```shell
