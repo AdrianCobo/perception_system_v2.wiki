@@ -179,4 +179,13 @@ Y en las 3 siguientes puede obervar el mapa del lidar, el mapa de la cámara y s
 ![Screenshot from 2025-04-04 18-08-16](https://github.com/user-attachments/assets/92b6db45-e98c-4c01-b906-6b99d4ff7291)  
 ![Screenshot from 2025-04-04 18-08-30](https://github.com/user-attachments/assets/1bd98470-ef8b-4bfa-aa74-a89ff07d2c35)  
 
+## 07-04-24
+
+Hoy he probado a realizar distintos filtros antes de publicar la nube de puntos:
+- no publicar puntos a mas de 10 metros (parece que funciona mejor)
+- filtrar outlilers en cada iteracion (demasiado costoso computacionalmente)
+- quitar 50 pixeles de la banda superior e inferior de la imagen para no pillar tanto techo y suelo (no mejora los mapas)
+
+Y tambien hemos obtenido las medidas reales del laboratorio para comparar con nuestro mapa y he grabado un video de como se mapea simultaneamente con el lidar y la cámara.
+
 
