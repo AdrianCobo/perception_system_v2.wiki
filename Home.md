@@ -86,8 +86,6 @@ He probado con 145 grados (un octógono en lugar de un decágono) y también hay
 
 El siguiente paso será hacer una estructura para acoplar las 8 cámaras y sustituir al LiDAR en la estructura del sistema de percepción inicial. Y también ver qué pasa con el URDF de las cámaras, que cuando llamo al `multicam`, me sale una RealSense "por la cara" y deja de aparecerme la estructura de mi sistema.
 
-## 17/02/2025 
-
 ## 17/02/2025
 
 Hoy he probado una estructura hexagonal en lugar de octogonal, como el día anterior, para ver si había solapamiento y usar 6 cámaras en lugar de 8. Esta estructura ha sustituido a la del LiDAR del sistema anterior, teniendo el siguiente resultado:  
@@ -101,8 +99,6 @@ Por lo tanto, he decidido probar a hacer un primer mapa con `lidarslam_ros2`. Co
 ![Screenshot_from_2025-02-17_15-23-01](https://github.com/user-attachments/assets/c9bf900d-963c-43a7-b2a4-8b49842a924f)
 
 Esta será la tarea del próximo día. Además, también he probado con MOLA, pero no me funcionaba tampoco. Me daba un error relacionado con `ODOM`.
-
-## 19/02/2025 
 
 ## 19/02/2025
 
@@ -139,7 +135,7 @@ Para los próximos días tendré que:
 
 
 ## 03-03-2025 
-Hoy he actualizado los `.xacros` del nuevo sistema de percepción: 
+Hoy he actualizado los `.xacros` del nuevo sistema de percepción:   
 ![Screenshot from 2025-03-03 16-12-34](https://github.com/user-attachments/assets/13aafd61-7ec6-4d9c-b9c2-36b1d8a29518)  
 ![Screenshot from 2025-03-03 16-11-40](https://github.com/user-attachments/assets/ef166777-5f98-4e35-bbac-11266e790939)   
 
