@@ -26,34 +26,34 @@ Hoy he corregido los frames del xacro (conectar al urdf con el padre del frame d
 
 Hoy he probado a usar un hub mejor para conectar las cámaras y funciona, era el hub anterior el problema. también he probado a usar un cable ethernet CAT-6 Y CAT-7 para ver si era este el causante del problema de visualización de los pointclouds de las 4 cámaras (no era capaz de ver las 4 a la vez de forma fluida) y no. Hemos decidido crear nuestro propio nodo que cree el pointcloud basado en las imagenes de profundidad de las 4 imagenes obtenidas de las cámaras. Esto ha sido lo que más tiempo me ha llevado hoy y va a ser mi trabajo para los próximos días.
 
-## 29/01/2024 
+## 29/01/2025 
 
 Hoy he estado trabajando en el sincronizador de imagenes de profundidad. Falta aun terminarlo.
 
-## 31/01/24
+## 31/01/2025 
 
 Hoy he terminado el sincronizador de imagenes de profundidad y un nodo para pasar de imagenes de profundidad a pointclouds pero tengo un problema con este último. Basicamente parece que la imagen tiene una resolución demasiado grande como para poder publicar la nube de puntos de forma fluida ya que va a trompicones. He probado a usar walltimers para publicar a 20fps la nube de puntos y no cada vez que recibo la imagen de profundidad pero no ha valido. Es por esto que el próximo día probaré a reducir la resolución de la imagen para ver si así obtenemos mayor fluidez.
 
-## 03/02/25
+## 03/02/2025 
 
 Hoy he estado centrandome en optimizar el nodo que pasa de imagenes de profundidad a pointcloud. Las optimizaciones realizadas han sido paralelizar las iteraciones del bucle for utilizando la libreria OpenMP, reservar memoria del pointcloud sabiendo que voy a tener un punto por cada pixel y usando punteros en lugar de la funcion de OpenCV .at para examinar el valor de cada pixel. El resultado ha sido una mejora de 3 o 4 pfs a más de 10. También he cambiado los nodos que pasaban la informacion de la cámara rostopics, este publicada demasiada información que hacia que los fps de la imagen de profundidad no pasaran los 10 fps ya que también publicaba la imagen de color y realizaba muchas tareas que no iba a utilizar para mi objetivo por lo que simplemente me he quedado con la parte del codigo que me va a permitir obtener la imagen de profundidad por lo que he pasado de 10 fps en el topic original de la imagen de profundidad de la cámara a 30 fps. Finalmente he corregido el sincronizador ya que no estaba subscribiendose a los topics correctos.
 
 La tarea para el próximo día sera publicar la info de las distintas imagenes de profundiadad en un unico pcl y también comprobar si así rviz es capaz de mostrar el pointcloud total correctamente ya que varios pointclouds simultaneamente (1 por cámara) va con lag.
 
-## 04/02/25
+## 04/02/2025 
 
 Hoy he intentado crear un nodo con el codigo del sincronicer para que una vez tengo las imagenes de profundidad publicar un unico pcl pero no me está terminando de funcionar. Tengo que revisar si es por el frame en el que estoy publicando, si es por las rotaciones que estoy haciendo o por que es.
 
-## 07/02/25
+## 07/02/2025 
 Hoy he conseguido tener los pointclouds en un unico frame de forma correcta y que la cámara me publique imagenes de profundidad a 80fps. también he intentado optimizar el pcl sincronizado pero con 3 imagenes me va a menos de 5fps. He intendado paralelizar, proyectar las 3 imagenes de profunidad usando un unico for doble, etc pero nada parece funcionar.
 
-## 10/02/25
+## 10/02/2025 
 
 Hoy hemos probado a reducir la resolución de los pointcloud para ver si obteniamos una pcl sincronizada a una mayor frecuencia (partiamos de menos de 4 hz). Hemos pasado de realizar la proyección 2D a 3D con las imagenes de profundidad por cada fila y columna a cada 4 filas y columnas y el resultado final ha sido una pcl sincronizada con las 3 cámaras de 55hz, es decir un x50 de mejora. Tras estos buenos resultados hemos comprobado la viabilidad del proyecto y hemos decidido pasar a la fase de diseño 3D de nuestro sistema. Queremos comparar nuestro sistema con el anterior que usaba un lidar por lo que hemos decidido modificar el acople del sensor para que ahora tenga nuestro sistema de cámaras y poder realizar una comparación directa.
 
 También he hecho unos primeros prototipos del soporte de la cámara con distintos angulos entre las cámaras (145 y 160) para ver si las nubes de puntos consiguen solaparse y poder calibrar nuestro sistema. Esta será la tarea para mañana.
 
-## 11/02/25
+## 11/02/2025 
 
 Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos primeros test con la configuración actual de las cámaras. El próximo día tocará terminar de corregir los pointclouds. creo que se debe a con que la rototraslacion primeto tiene en cuenta la rotacion y luego la traslación y por eso lo estoy haciendo mal. también ahora los launchers buscan las cámaras especificas para cada nodo, algo importante ya que cada cámara de nuestro sistema tiene una posicion especifica.
 
@@ -62,7 +62,7 @@ Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos pr
 (añadir imagen webp adios del  la configuración del sistema)
 y del modelo 3d del prototipo usando FreeCAD.
 
-## 14/02/25
+## 14/02/2025 
 
 Hoy he corregido la rototraslación de las cámaras para que el pcl resultante fuera correcto y funciona:  
 [tapando_camaras_mano.webm](https://github.com/user-attachments/assets/cb4d1d2b-1c9f-4ac8-806d-48cdeadc1641)  
@@ -72,7 +72,7 @@ He probado con 145 grados (un octógono en lugar de un decágono) y también ah�
 
 El siguiente paso será hacer una estructura para acoplar las 8 cámaras y sustituir al lidar en la estructura del sistema de percepcion inicial. Y también ver que pasa con el urdf de las cámaras que cuando llamo al multicam, me sale una realsense por la cara y deja de aparecerme la estructura de mi sistema.
 
-## 17/02/24  
+## 17/02/2025 
 
 Hoy he probado una estructura hexagonal en lugar de octogonal como el día anterior para ver si había solapamiento y usar 6 cámaras en lugar de 8. Esta estructura ha sustituido a la del lidar del sistema anterior teniendo el siguiente resultado:
 ![IMG_4177](https://github.com/user-attachments/assets/a8879ac3-e208-4fe7-a589-86c20d1c3e97)
@@ -86,11 +86,11 @@ por lo que he decido probar a hacer un primer mapa con el con lidarslam_ros2. Co
 
 Esta será la tarea del próximo día. Además también he probado con MOLA pero no me funcionaba tampoco. Me daba un error relacionado con ODOM
 
-## 19/02/24
+## 19/02/2025 
 
 Hoy he probado a usar wall_timers para ver si lidarslam_ros2 nos daba mejores resultados al publicar a una frecuencia constante pero no. Vamos a optar por calibrar las cámaras con ICP primero y después probar a maperar. esta será la tarea del próximo día.
 
-## 21/02/24
+## 21/02/2025 
 
 Hoy he bajado la resolución de la nube de puntos para ver si así el mapa obtenido mejoraba ya que intentar ver como se ha modificado el sistema basandose en la nube de puntos anteriores y actual puede hacer que con nubes de puntos muy grandes dificulte la localizacion y construcción de mapas. Esta hipotesis ha resultado ser cierta ya que hemos obtenido finalmente un mapa bastante bueno del Laboratorio de robotica teniendo en cuenta que aun no hemos calibrado nuestro sistema. Solo estamos teniendo en cuenta las posiciones relativas de las cámaras usando TFs basados en el diseño 3D.
 
@@ -100,55 +100,55 @@ Los siguientes pasos son:
 - Calibrar el sistema de cámaras con el lidar.
 - Obtener resultados probando en distintos entornos.
 
-## 24-02-25
+## 24-02-2025 
 
 Hoy he terminado los nuevos diseños 3D del sistema:
 ![Screenshot from 2025-02-27 14-18-56](https://github.com/user-attachments/assets/7539e05a-5e6c-4674-b8a0-f0f206de5b25)
 ![Screenshot from 2025-02-27 14-18-49](https://github.com/user-attachments/assets/c444168e-d124-4b16-a73c-d65a86d219c0)
 ![Screenshot from 2025-02-27 14-18-40](https://github.com/user-attachments/assets/f3728a95-40ec-4402-8235-f6fa26503233)
 
-## 27-02-25
+## 27-02-2025 
 Hoy he terminado de imprimir las nuevas piezas del sistema y de comprobar que TODO se ajustara corrrectamente. Hay un fallo de diseño, faltando un taladro adicional para que pase el cable del lidar sin ocluir ninguna cámara hasta conectar con la nuc. Esto tengo que corregirlo en el modelo 3D y realizare este taladro de forma manual. Para los proximos días tendre que actualizar los xacro, usar 5 cámaras, calibrar el sistema completo y realizar los rosbags de los distintos escenarios.
 
-## 03-03-25
+## 03-03-2025 
 Hoy he actualizado los .xacros del nuevos sistema de percepcion.  
 ![Screenshot from 2025-03-03 16-12-34](https://github.com/user-attachments/assets/13aafd61-7ec6-4d9c-b9c2-36b1d8a29518)  
 ![Screenshot from 2025-03-03 16-11-40](https://github.com/user-attachments/assets/ef166777-5f98-4e35-bbac-11266e790939)   
 
-## 04-03-25
+## 04-03-2025 
 Hoy he añadido 2 cámaras más al sistema lo que nos ha reducido de 50hz a 30hz la nube de puntos sincronizada pero nos ha dado mucho más angulo de visión. También corregí un bug donde si me dejaba de subscribir al topic  de los camara_info no se publicaba la pcl sincronizada por lo que ya no me desubscribo. TODO: revisar el por que de esto.
 
-## 05-03-25
+## 05-03-2025 
 Hoy he comenzado con el programa para calibrar las cámaras con ICP. También he tenido reunion con mi tutor sobre posibles temas de investigación y papers relacionados con mi TFM.
 
-## 06-03-25
+## 06-03-2025 
 Hoy he terminado las calibraciones con ICP tanto de las cámaras entre si como de la nube de puntos
  final con la del lidar. Ya estamos listos para comenzar con las pruebas.
 
 TODO:
 anotar que las rototraslacinoes de c1 a c4 y c5 te has fumado la rotacion de las tfs, has puesto una rotación en y que sabías la que era. y luego las correcciones con ICP
 
-## 07-03-25
+## 07-03-2025 
 Hoy he conectado TODO el sistema correctamente para que funcione de manera a autonoma y poder realizar las pruebas. Durante estas hemos detectado que el poincloud de la cámara deja de grabarse a partir de los 27 segundos de manera sistemática. Algo que no tiene sentido ya que el lidar sigue grabándose. La tarea del próximo día será revisar esto.
 Sistema final resultante:  
 ![sistema_final2](https://github.com/user-attachments/assets/d19835b5-6103-4f62-9985-79e7f82ab9f7)
 ![sistemea_final](https://github.com/user-attachments/assets/6f8d0e96-9ca4-4cec-b08a-bba08045d99e)
 
-## 10-03-25
+## 10-03-2025 
 
 Hoy solucioné el problema que tenía la grabar los rosbags donde no se guardaban los datos de las cámaras correctamente. Testeando nos dimos cuenta de que dejaba de grabar cuando desconectaba el cable ethernet con el que me estaba conectando al ordenador a partir de ssh. Algo raro, pero se solucionó conectandome a la nuc por wifi. también fue extraño que me saltaban errores de tcp al desconectar el hdmi. Pero bueno. Gracias a esto pude grabar un primer rosbag del laboratorio de robotica y construir los primeros mapas. El mapa de la izquierda es usando el sistema de cámaras estereo y el de la derecha es con el lidar.  
 ![Screenshot from 2025-03-10 12-59-57](https://github.com/user-attachments/assets/544ad600-a2ba-4a44-9e57-cfaf3b3b8b48)
 
 Estos mapas se obtuvieron usando el paquete lidarslam_ros2. Para el de las camarás se tuvo que jugar bastante con los párametros de este paquete ya que no terminaba de salir bien. El parámetro que más afectaba era el de la frecuencia por lo que investigando nos dimos cuenta de que los rosbags no se estaban grabando con una frecuencia de publicacion constante por lo que decidimos intentar publicar con wall_timers la pcl a una frecuencia determinada, pero no obtuvimos los resultados esperados. El mapa anterior se hizo con los walltimers (nunca se llegaba a una frecuencia constante pese a tenerlos y solo se reducia la frecuencia de publicación).
 
-## 12-03-25
+## 12-03-2025 
 Hoy he probado a construir un mapa de un entorno más grande (planta uno del laboratorio de róbotica) sin usar los walltimers. Actualmente mi nube de puntos sincronizada publica a 50hz pero, cuando me ponía a construir mapas me di cuenta de que caia a 10hz, creemos que debido a la alta carga computacional, por lo que tuvimos que volver a ajustar los parámetros de lidar slam. En este primer mapa,vemos como el mapa del laboratorio de robotica si lo mapea bien, y la zona central de la planta (redondel) pero cuando pasa por los pasillos se pierde. Esto es algo con lo que no contábamos pero que tiene mucho sentido ya que estamos estimando la profunidad con las cámaras a partir de la disparidad del sistema estereo y los pasillos no presentan casi disparidad.
 
 (añadir captura del segundo rosbag) primero solo robotica y luego total.
 
 Finalmente probe a hacer un mapa solo del laboratorio de robotica sin wall_timers y volvimos a obtener un resultado bastante bueno. (añadir caputra)
 
-## 17-03-25
+## 17-03-2025 
 
 Hoy he tratado de cambiar los parámetros de la configuración estereo para obtener mejores mapas.
 Mapa antes de cambiar la configuración (lidar vs sistema de cámaras):
@@ -161,7 +161,7 @@ Vemos una mejora muy considerable. Pese a seguir probando configuraciones eso es
 ![Screenshot from 2025-03-17 16-13-51](https://github.com/user-attachments/assets/453934e9-6e28-4e5a-972d-d67051ae1469)
 Esta será la tarea para el próximo día.
 
-## 31-03-24
+## 31-03-2025 
 
 Hoy he probado a construir un mapa con la recomendación del fabricante de high_density y hemos conseguido la mejor construcción del mapa 3D hasta el momento. Con esto damos las pruebas por finalizadas ya que hemos probado la viabilidad del diseño para construir los mapas 3D con el sistema estereo.
 
@@ -180,7 +180,7 @@ Y en las 3 siguientes puede observar el mapa del lidar, el mapa de la cámara y 
 ![Screenshot from 2025-04-04 18-08-16](https://github.com/user-attachments/assets/92b6db45-e98c-4c01-b906-6b99d4ff7291)  
 ![Screenshot from 2025-04-04 18-08-30](https://github.com/user-attachments/assets/1bd98470-ef8b-4bfa-aa74-a89ff07d2c35)  
 
-## 07-04-24
+## 07-04-2025 
 
 Hoy he probado a realizar distintos filtros antes de publicar la nube de puntos:
 - no publicar puntos a más de 10 metros (parece que funciona mejor)
