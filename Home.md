@@ -9,7 +9,7 @@ Al intentar poner una tercera cámara, como la NUC solo tiene 4 USBs y estaba us
 
 ## 03/12/2024
 
-Hoy he empezado con el urdf del sistema de percepción, he puesto los cambios del paquete de la oak en otra rama para el caso de multicamara y también he probado a lanzar las 4 cámaras a la vez pudiendo visualizar el resultado de todas las cámaras en rviz2:  
+Hoy he empezado con el urdf del sistema de percepción, he puesto los cambios del paquete de la oak en otra rama para el caso de multicámara y también he probado a lanzar las 4 cámaras a la vez pudiendo visualizar el resultado de todas las cámaras en rviz2:  
 ![4camaras](https://github.com/user-attachments/assets/89483f5f-ba82-4468-8031-70c111f41668)
 
 resultado URDF V1:  
@@ -18,7 +18,7 @@ resultado URDF V1:
 El próximo día tengo que tratar de lanzar los pointcloud con cada cámara y en el correcto frame (el del urdf)
 
 ## 09/11/2024
-Hoy he corregido los frames del xacro (conectar al urdf con el padre del frame de la cámara, no con el frame del pcl final) y he probado a lanzar el pcl con 4 cámaras a la vez. Tiene un coste computacional muy alto por lo que no se llegan a ver ni en rviz2 los 4 pcl a la vez, solo se ven 3 y no funciona bien rviz2. Hay que pensar otra forma de crear el pcl. también he actualizado el paquete de oak-d-camera para que sea más eficiente lanzar el pcl (al eliminar el nodo metrics en cada cámara ya que este genera la imagen de profundidad que ya tengo y me lo puedo saltar).
+Hoy he corregido los frames del xacro (conectar al urdf con el padre del frame de la cámara, no con el frame del pcl final) y he probado a lanzar el pcl con 4 cámaras a la vez. Tiene un coste computacional muy alto por lo que no se llegan a ver ni en rviz2 los 4 pcl a la vez, solo se ven 3 y no funciona bien rviz2. ahí que pensar otra forma de crear el pcl. también he actualizado el paquete de oak-d-camera para que sea más eficiente lanzar el pcl (al eliminar el nodo metrics en cada cámara ya que este genera la imagen de profundidad que ya tengo y me lo puedo saltar).
 
 ![Screenshot from 2024-12-09 15-12-58](https://github.com/user-attachments/assets/3d6c76df-0f95-4831-a2cd-db6317289cdc)
 
@@ -32,20 +32,20 @@ Hoy he estado trabajando en el sincronizador de imagenes de profundidad. Falta a
 
 ## 31/01/24
 
-Hoy he terminado el sincronizador de imagenes de profundidad y un nodo para pasar de imagenes de profundidad a pointclouds pero tengo un problema con este último. Basicamente parece que la imagen tiene una resolución demasiado grande como para poder publicar la nube de puntos de forma fluida ya que va a trompicones. He probado a usar walltimers para publicar a 20fps la nube de puntos y no cada vez que recibo la imagen de profundidad pero no ha valido. Es por esto que el próximo día probaré a reducir la resolución de la imagen para ver si asi obtenemos mayor fluidez.
+Hoy he terminado el sincronizador de imagenes de profundidad y un nodo para pasar de imagenes de profundidad a pointclouds pero tengo un problema con este último. Basicamente parece que la imagen tiene una resolución demasiado grande como para poder publicar la nube de puntos de forma fluida ya que va a trompicones. He probado a usar walltimers para publicar a 20fps la nube de puntos y no cada vez que recibo la imagen de profundidad pero no ha valido. Es por esto que el próximo día probaré a reducir la resolución de la imagen para ver si así obtenemos mayor fluidez.
 
 ## 03/02/25
 
 Hoy he estado centrandome en optimizar el nodo que pasa de imagenes de profundidad a pointcloud. Las optimizaciones realizadas han sido paralelizar las iteraciones del bucle for utilizando la libreria OpenMP, reservar memoria del pointcloud sabiendo que voy a tener un punto por cada pixel y usando punteros en lugar de la funcion de OpenCV .at para examinar el valor de cada pixel. El resultado ha sido una mejora de 3 o 4 pfs a más de 10. También he cambiado los nodos que pasaban la informacion de la cámara rostopics, este publicada demasiada información que hacia que los fps de la imagen de profundidad no pasaran los 10 fps ya que también publicaba la imagen de color y realizaba muchas tareas que no iba a utilizar para mi objetivo por lo que simplemente me he quedado con la parte del codigo que me va a permitir obtener la imagen de profundidad por lo que he pasado de 10 fps en el topic original de la imagen de profundidad de la cámara a 30 fps. Finalmente he corregido el sincronizador ya que no estaba subscribiendose a los topics correctos.
 
-La tarea para el próximo día sera publicar la info de las distintas imagenes de profundiadad en un unico pcl y también comprobar si así rviz es capaz de mostar el pointcloud total correctamente ya que varios pointclouds simultaneamente (1 por cámara) va con lag.
+La tarea para el próximo día sera publicar la info de las distintas imagenes de profundiadad en un unico pcl y también comprobar si así rviz es capaz de mostrar el pointcloud total correctamente ya que varios pointclouds simultaneamente (1 por cámara) va con lag.
 
 ## 04/02/25
 
 Hoy he intentado crear un nodo con el codigo del sincronicer para que una vez tengo las imagenes de profundidad publicar un unico pcl pero no me está terminando de funcionar. Tengo que revisar si es por el frame en el que estoy publicando, si es por las rotaciones que estoy haciendo o por que es.
 
 ## 07/02/25
-Hoy he conseguido tener los pointclouds en un unico frame de forma correcta y que la cámara me publique imagenes de profundidad a 80fps. También he intentado optimizar el pcl sincronizado pero con 3 imagenes me va a menos de 5fps. He intendado paralelizar, proyectar las 3 imagenes de profunidad usando un unico for doble, etc pero nada parece funcionar.
+Hoy he conseguido tener los pointclouds en un unico frame de forma correcta y que la cámara me publique imagenes de profundidad a 80fps. también he intentado optimizar el pcl sincronizado pero con 3 imagenes me va a menos de 5fps. He intendado paralelizar, proyectar las 3 imagenes de profunidad usando un unico for doble, etc pero nada parece funcionar.
 
 ## 10/02/25
 
@@ -55,22 +55,22 @@ También he hecho unos primeros prototipos del soporte de la cámara con distint
 
 ## 11/02/25
 
-Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos primeros test con la configuración actual de las cámaras. El próximo día tocará terminar de corregir los pointclouds. Creo que tiene que ver con que la rototraslacion primeto tiene en cuenta la rotacion y luego la traslación y por eso lo estoy haciendo mal. también ahora los launchers buscan las cámaras especificas para cada nodo, algo importante ya que cada cámara de nuestro sistema tiene una posicion especifica.
+Hoy he añadido al xacro del sistema el diseño 3d del prototipo y hecho unos primeros test con la configuración actual de las cámaras. El próximo día tocará terminar de corregir los pointclouds. creo que se debe a con que la rototraslacion primeto tiene en cuenta la rotacion y luego la traslación y por eso lo estoy haciendo mal. también ahora los launchers buscan las cámaras especificas para cada nodo, algo importante ya que cada cámara de nuestro sistema tiene una posicion especifica.
 
 ![Screenshot from 2025-02-11 14-57-58](https://github.com/user-attachments/assets/1eb3f2e1-1fdc-42a8-92ee-875016247257)
 ![Screenshot from 2025-02-11 14-57-49](https://github.com/user-attachments/assets/d2154dd6-0ed8-46ba-8fd9-2195ab528985)
 (añadir imagen webp adios del  la configuración del sistema)
-y del modelo 3d del prototipo usando freecad.
+y del modelo 3d del prototipo usando FreeCAD.
 
 ## 14/02/25
 
 Hoy he corregido la rototraslación de las cámaras para que el pcl resultante fuera correcto y funciona:  
 [tapando_camaras_mano.webm](https://github.com/user-attachments/assets/cb4d1d2b-1c9f-4ac8-806d-48cdeadc1641)  
-Como hay segun parece bastante solapamiento, voy a probar con el de 145 grados en lugar de 160  
+Como ahí según parece bastante solapamiento, voy a probar con el de 145 grados en lugar de 160  
 
-He probado con 145 grad (un octógono en lugar de un decágono) y también hay solapamiento. Por ende es mejor usar esta estructura en lugar de la de la anterior ya que para cubrir los 360 grados si quisieramos, necesitariamos 8 cámaras en lugar de 10. 
+He probado con 145 grados (un octógono en lugar de un decágono) y también ahí solapamiento. Por ende es mejor usar esta estructura en lugar de la de la anterior ya que para cubrir los 360 grados si quisieramos, necesitariamos 8 cámaras en lugar de 10. 
 
-El siguiente paso será hacer una estructura para acoplar las 8 cámaras y sustituir al lidar en la estructura del sistema de percepcion inicial. y también ver que pasa con el urdf de las cámaras que cuando llamo al multicam, me sale una realsense por la cara y deja de aparecerme la estructura de mi sistema.
+El siguiente paso será hacer una estructura para acoplar las 8 cámaras y sustituir al lidar en la estructura del sistema de percepcion inicial. Y también ver que pasa con el urdf de las cámaras que cuando llamo al multicam, me sale una realsense por la cara y deja de aparecerme la estructura de mi sistema.
 
 ## 17/02/24  
 
@@ -81,14 +81,14 @@ Hoy he probado una estructura hexagonal en lugar de octogonal como el día anter
 y he visto que había solapamiento (voy tapando cámaras de forma secuencial (derecha, central, izquierda para ver si solapan): 
 [base_hexag.webm](https://github.com/user-attachments/assets/6d846c59-1725-49b3-9dd0-9d2ea55a5428)
 
-por lo que he decido probar a hacer un primer mapa con el con lidarslam_ros2. Con esta primera prueba he detectado que igual la variabilidad con la que se publica el pcl syn afecta a la construccion de mapas ya que este paquete tiene un parametro para indicar la frecuencia de publicacion del scan (topic de la pcl para construir el mapa) y con una muy alta me ha salido un mal mapa pero reduciendolo me ha salido un mapa bastante mejor:
+por lo que he decido probar a hacer un primer mapa con el con lidarslam_ros2. Con esta primera prueba he detectado que igual la variabilidad con la que se publica el pcl syn afecta a la construcción de mapas ya que este paquete tiene un parametro para indicar la frecuencia de publicacion del scan (topic de la pcl para construir el mapa) y con una muy alta me ha salido un mal mapa pero reduciendolo me ha salido un mapa bastante mejor:
 ![Screenshot_from_2025-02-17_15-23-01](https://github.com/user-attachments/assets/c9bf900d-963c-43a7-b2a4-8b49842a924f)
 
-Esta será la tarea del próximo día. Además también he probado con MOLA pero no me funcionaba tampoco. me daba un error relacionado con ODOM
+Esta será la tarea del próximo día. Además también he probado con MOLA pero no me funcionaba tampoco. Me daba un error relacionado con ODOM
 
 ## 19/02/24
 
-Hoy he probado a usar wall_timers para ver si lidarslam_ros2 nos daba mejores resultados al publicar a una frecuencia constante pero no. Vamos a optar por calibrar las cámaras con ICP primero y después probar a maperar. Esto va a ser la tarea del próximo día.
+Hoy he probado a usar wall_timers para ver si lidarslam_ros2 nos daba mejores resultados al publicar a una frecuencia constante pero no. Vamos a optar por calibrar las cámaras con ICP primero y después probar a maperar. esta será la tarea del próximo día.
 
 ## 21/02/24
 
