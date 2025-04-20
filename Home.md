@@ -116,14 +116,14 @@ Los siguientes pasos son:
 - Calibrar el sistema de cámaras con el LiDAR.
 - Obtener resultados probando en distintos entornos.
 
-## 24-02-2025 
+## 24/02/2025 
 
 Hoy he terminado los nuevos diseños 3D del sistema:
 ![Screenshot from 2025-02-27 14-18-56](https://github.com/user-attachments/assets/7539e05a-5e6c-4674-b8a0-f0f206de5b25)
 ![Screenshot from 2025-02-27 14-18-49](https://github.com/user-attachments/assets/c444168e-d124-4b16-a73c-d65a86d219c0)
 ![Screenshot from 2025-02-27 14-18-40](https://github.com/user-attachments/assets/f3728a95-40ec-4402-8235-f6fa26503233)
 
-## 27-02-2025 
+## 27/02/2025 
 
 Hoy he terminado de imprimir las nuevas piezas del sistema y de comprobar que TODO se ajustara correctamente. Hay un fallo de diseño: falta un taladro adicional para que pase el cable del LiDAR sin ocluir ninguna cámara hasta conectar con la NUC. Esto tengo que corregirlo en el modelo 3D y realizaré este taladro de forma manual.
 
@@ -134,12 +134,12 @@ Para los próximos días tendré que:
 - Y realizar los rosbags de los distintos escenarios.
 
 
-## 03-03-2025 
+## 03/03/2025 
 Hoy he actualizado los `.xacros` del nuevo sistema de percepción:   
 ![Screenshot from 2025-03-03 16-12-34](https://github.com/user-attachments/assets/13aafd61-7ec6-4d9c-b9c2-36b1d8a29518)  
 ![Screenshot from 2025-03-03 16-11-40](https://github.com/user-attachments/assets/ef166777-5f98-4e35-bbac-11266e790939)   
 
-## 04-03-2025 
+## 04/03/2025 
 
 Hoy he añadido 2 cámaras más al sistema, lo que nos ha reducido la frecuencia de la nube de puntos sincronizada de 50 Hz a 30 Hz, pero nos ha dado mucho más ángulo de visión.
 
@@ -147,16 +147,16 @@ También corregí un bug: si me dejaba de suscribir al topic de los `camera_info
 
 **TODO:** revisar por qué ocurre esto.
 
-## 05-03-2025 
+## 05/03/2025 
 Hoy he comenzado con el programa para calibrar las cámaras con ICP. También he tenido reunión con mi tutor sobre posibles temas de investigación y papers relacionados con mi TFM.
 
-## 06-03-2025 
+## 06/03/2025 
 Hoy he terminado las calibraciones con ICP, tanto de las cámaras entre sí como de la nube de puntos final con la del LiDAR. Ya estamos listos para comenzar con las pruebas.
 
 **TODO:**  
 Anotar que, en las rototraslaciones de C1 a C4 y C5, se omitió la rotación real de las TFs. Se había puesto directamente una rotación en el eje Y que se conocía de antemano. Posteriormente, estas rotaciones fueron corregidas mediante ICP.
 
-## 07-03-2025 
+## 07/03/2025 
 
 Hoy he conectado TODO el sistema correctamente para que funcione de manera autónoma y poder realizar las pruebas. Durante estas, hemos detectado que el pointcloud de la cámara deja de grabarse a partir de los 27 segundos de manera sistemática. Algo que no tiene sentido, ya que el LiDAR sigue grabándose.
 
@@ -166,7 +166,7 @@ Sistema final resultante:
 ![sistema_final2](https://github.com/user-attachments/assets/d19835b5-6103-4f62-9985-79e7f82ab9f7)  
 ![sistemea_final](https://github.com/user-attachments/assets/6f8d0e96-9ca4-4cec-b08a-bba08045d99e)
 
-## 10-03-2025 
+## 10/03/2025 
 
 Hoy solucioné el problema que tenía al grabar los rosbags, donde no se guardaban los datos de las cámaras correctamente. Testeando, nos dimos cuenta de que dejaba de grabar cuando desconectaba el cable Ethernet con el que me estaba conectando al ordenador a través de SSH. Algo raro, pero se solucionó conectándome a la NUC por Wi-Fi. 
 
@@ -177,7 +177,7 @@ Estos mapas se obtuvieron usando el paquete `lidarslam_ros2`. Para el de las cá
 
 El mapa anterior se hizo con los `wall_timers` (nunca se llegaba a una frecuencia constante pese a tenerlos, y solo se reducía la frecuencia de publicación).
 
-## 12-03-2025 
+## 12/03/2025 
 
 Hoy he probado a construir un mapa de un entorno más grande (planta uno del laboratorio de robótica) sin usar los `wall_timers`. Actualmente, mi nube de puntos sincronizada publica a 50 Hz, pero cuando me ponía a construir mapas, me di cuenta de que caía a 10 Hz. Creemos que esto se debe a la alta carga computacional, por lo que tuvimos que volver a ajustar los parámetros de `lidarslam_ros2`.
 
@@ -188,7 +188,7 @@ En este primer mapa, vemos cómo el laboratorio de robótica sí se mapea bien, 
 Finalmente, probé a hacer un mapa solo del laboratorio de robótica sin `wall_timers` y volvimos a obtener un resultado bastante bueno.  
 *(Añadir captura correspondiente).*
 
-## 17-03-2025 
+## 17/03/2025 
 
 Hoy he tratado de cambiar los parámetros de la configuración estéreo para obtener mejores mapas.
 
@@ -205,7 +205,7 @@ Lo último que quiero probar es el perfil **high density** que el fabricante rec
 
 Esta será la tarea para el próximo día.
 
-## 31-03-2025 
+## 31/03/2025 
 
 Hoy he probado a construir un mapa con la recomendación del fabricante de **high_density** y hemos conseguido la mejor construcción del mapa 3D hasta el momento. 
 
@@ -213,7 +213,7 @@ Con esto damos las pruebas por finalizadas, ya que hemos comprobado la viabilida
 
 ![Screenshot from 2025-03-31 12-39-51](https://github.com/user-attachments/assets/3df1c4c5-9c2e-48e5-b414-2031972fce95)
 
-## 04-04-2025
+## 04/04/2025
 
 Hoy he comenzado a analizar los resultados de los experimentos. Lo primero que he querido hacer ha sido intentar alinear los 2 mapas obtenidos con ICP para realizar una comparativa visual. Tras varios intentos con distintos parámetros, el mapa no convergía, por lo que pensé que podría tratarse del ruido o de que hubiera demasiados puntos para comparar. Por ello, eliminé outliers de ambos mapas (el del LiDAR y el de nuestro sistema) y, aunque tampoco ha convergido, hemos visto que ambos mapas son bastante buenos, aunque sí es verdad que el de la cámara es algo más ruidoso.
 
@@ -228,7 +228,7 @@ Y en las siguientes tres imágenes se puede observar el mapa del LiDAR, el mapa 
 ![Screenshot from 2025-04-04 18-08-16](https://github.com/user-attachments/assets/92b6db45-e98c-4c01-b906-6b99d4ff7291)  
 ![Screenshot from 2025-04-04 18-08-30](https://github.com/user-attachments/assets/1bd98470-ef8b-4bfa-aa74-a89ff07d2c35)
 
-## 07-04-2025 
+## 07/04/2025 
 
 Hoy he probado a realizar distintos filtros antes de publicar la nube de puntos:
 - No publicar puntos a más de 10 metros (parece que funciona mejor).
