@@ -1,1 +1,0 @@
-launch multiple cameras: ros2 launch oak_d_camera multicam.launch.py pc_color:=False
